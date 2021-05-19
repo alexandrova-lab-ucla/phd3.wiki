@@ -1,1 +1,1 @@
-Welcome to the phd3 wiki!
+Information for how to run TURBOMOLE, DMD, and QM/DMD calculations within the phd3 framework are provided. Additionally, frequent issues/solutions/techniques for dealing with errors with these software are provided as well.
