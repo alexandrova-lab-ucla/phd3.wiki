@@ -1,0 +1,3 @@
+## Setting Up Calculations
+
+To setup a TURBOMOLE job using turbopy, all you need is either a coord or .xyz file. Then, calling the script `setupturbomole.py` will copy over a default definput.json file. You can then edit this file to make sure that you have the proper parameters for your calculation (see ...). If you already have a definput.json file from another calculation, you can instead copy that over to the current directory. Once you have both a structure and a definput.json file, call `setupturbomole.py` again to actually setup the job. If you see the following:
