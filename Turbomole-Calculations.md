@@ -58,4 +58,21 @@ The SCF parameters are controlled in the `scf` section. The following are availa
 - `damp start` (double): Specifies the start value for scf dampening. Does not need to be included in the scf section.
 - `orbital shift` (double): Specifies the orbital shifting to be used. Does not need to be included in the scf section.
 
-### 
+### External Electric Fields
+The `efield` (dictionary) section specifies the direction and magnitude of an external electric field to be applied to the system. Note that if this is turned on, then the rij and marij options cannot be used! Note that this section is not required in the definput.json normally. The following are the parameters are allowed:
+- `on` (bool): Specifies if the external electric field should be included. If false, then the rest of the section is ignored.
+- `direction` (list of 3 doubles): Specifies the vector direction in which the electric field should be specified along. For example `"direction": [2.44, 6.05, -0.433]` would have the field point in the (2.44, 6.05, -0.433) direction.
+- `magnitude` (double): Specifies the magnitude of the electric field. This is in atomic units.
+
+### General Options and Specifying the Calculation
+`cosmo` (double) specifies the dielectric constant to be used for implicit solvation. If no implicit solvent should be used, then use the null value. Typical values are 4 for buried protein active sites and 80 for water.
+
+`freeze_atom` (list of strings) specifies atoms for which their cartesian coordinates should be frozen. This will append a 'f' at the end of the coord file atom telling TURBOMOLE to not move the atom during a geometry optimization. It is also used as a flag for `-freeze` in numerical frequency calculations.
+
+`calculation` (string) specifies the type of QM calculation to perform. The following are available: numforce, geo, forceopt, singlepoint, trans, escf. Note that numforce performs a numerical frequency calculation. singlepoint will call either ridft or dscf depending on if rij is turned on or off. geo and forceopt perform geometry optimizations. forceopt will specifically resubmit the job if the timer goes off, forcing a converged geometry optimization. If a queuing system is not used, then this will change the geo iterations to some large value and continue running turbomole until convergence or some other error is reached. trans runs a geometry optimization, but with the `-trans` flag. escf runs an excited state calculation.
+
+`geo_iterations` (int) specifies the number of geometry iterations to perform before stopping. This is only used the geo calculations.
+
+`weight` (bool) specifies if weight derivatives in the DFT calculation should be used. This is recommended to be on always.
+
+`denconv` (string) specifies the convergence criteria for the density during the SCF iterations. The default is `"1d-6"` which corresponds to 1e-6. A value like `1d-7` would be tighter.
