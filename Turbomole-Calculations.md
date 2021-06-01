@@ -38,3 +38,24 @@ The `dft` section specifies options/parameters to be used if a DFT calculation i
 - `grid` (string): Grid size to use. The following are valid grid sizes: m3, m4, m5, 1, 2, 3, 4, 5. It is highly recommended to use gridsize m4 or m5.
 
 Note that if you are using the m06-2x functional, you cannot use the dispersion correction (dsp below) as it is already included in the functional. You may get an unexpected error in your calculation which aborts for some ambiguous reason if you attempt to use both. 
+
+### Some Good Approximations
+`rij` (bool) specifies usage of the RI-JK approximation for the electron integrals. This can greatly speed up your calculations and is typically suggested to be used. Note that you cannot use this if you have an external electric field specified!
+
+`marij` (bool) specifies the usage of the Multipole-Accelerate RI-J for even faster calculations. Must be used in conjunction with the `rij` flag. Again, this is good to use for most calculations.
+
+`dsp` (bool) specifies the usage of the DFT dispersion corrections. This is important for most calculations and hence should also be used. Note that this cannot be used the m06-2x functional as the functional already includes this correction.
+
+### Struction Optimization Parameters
+The `stp` section specifies options for non-standard structure optimization parameters. The following options are available
+- `itvc` (positive int): Specifies which frequence to optimize along. If 0, then a normal geometry optimization to a local minimum is performed. For transition states, this should be set to 1 to specify optimization along the first imaginary vibrational state (and hence get a saddle point).
+- `trad` (postive double): Specifies the trust radius for optimization steps. Specifies the maximum step which turbomole can move atoms between geometry iterations.
+
+### SCF Parameters
+The SCF parameters are controlled in the `scf` section. The following are available:
+- `iter` (positive int): Maximum number of SCF iterations to perform before stopping.
+- `conv` (positive int): Convergence criteria for SCF cycles. This the threshold of the energy convergence (difference in the last 2 step energies). Hence convergence is achieved once the difference is below 10e-n where n is the value specified in this parameter. 6 is good for geometry optimizations, and 7 is better for more accurate results such as singlepoint calculations.
+- `damp start` (double): Specifies the start value for scf dampening. Does not need to be included in the scf section.
+- `orbital shift` (double): Specifies the orbital shifting to be used. Does not need to be included in the scf section.
+
+### 
