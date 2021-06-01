@@ -1,5 +1,5 @@
 ## definput.json Options
-
+### Geometry
 Geometry specifications are allowed within definput.json and are controlled by the parameters within the `geometry` section of the file.
 - `cartesians` (bool): Specifies to use cartesian coordinates
 - `idef` (dictionary): For freezing internal coordinates. Contains the following options
@@ -11,3 +11,30 @@ Geometry specifications are allowed within definput.json and are controlled by t
     - `iaut_on` (bool): Specifies if manual specification of internal coordinates should be used. If true, it will read the rest of this section.
     - `bonds` (list of strings): Specifies the bonds to include. Takes a list of strings containing a `atomNum1,atomNum2` where a bond is placed between atomNum1 and atomNum2 for the purposes of internal coordinates. For example ```"bonds": ["1,5", "10,8"]``` will place connections between atoms 1 and 5, and 10 and 8.
 
+### Basis Sets
+Control over the basis set for all atoms, or specific element types is permitted. Allowed basis sets (in TURBOMOLE 6.6) are def2-SVP, def2-TZVPP, def-SVP, def-SV(P), def-TZVP, def2-SV(P), def2-TZVP, def-TZVPP, def2-QZVP, SVP, SV, SV(P), TZVP.
+
+The `basis` section is a dictionary that associates with each key a specific basis set to use. The only reserved key is `all` which specifies the basis set for all atoms in the system if there is no further specification for that atom type. To specify the basis set for specific atoms, the key should be the element in all lower case with the value being the basis set to use. For example:
+
+    "basis" : {
+        "all": "def2-SVP",
+        "fe": "def2-TZVPP
+    }
+
+will use the def2-TZVPP basis set for all iron atoms and the def2-SVP basis set for the rest of the atoms.
+
+### Charge
+`charge` (int) takes an integer value specifying the total charge of the system. For a neutral system, the charge is 0.
+
+### Open Shell
+The `open_shell` section specifies parameters for an unrestricted HF/ unrestricted DFT calculation.
+- `open_shell_on` (bool): Specifies if an unrestricted HF or unrestricted DFT calculation should be performed. If false, it will ignore the rest of this section.
+- `unpaired` (positive int): Specifies the number of unpaired electrons in the system.
+
+### DFT
+The `dft` section specifies options/parameters to be used if a DFT calculation is to be performed. Note the following are the allowed functionals to be used in TURBOMOLE 6.6: tpss, tpssh, s-vwn, b97-d, pbe0, slater-dirac-exchange, b2-plyp, vwn, s-vwn_Gaussian, pwlda, becke-exchange, b-lyp, b-vwn, lyp, b-p (actually the BP86), pbe, bh-lyp, b3-lyp, b3-lyp_Gaussian, lhf, m06-2x, m06. The options for DFT are:
+- `dft_on` (bool): Specifies if the calculation should use DFT. If false, then it will use HF and ignore the rest of the options in this section.
+- `func` (string): Specifies the functional to be used. See the list above to choose from.
+- `grid` (string): Grid size to use. The following are valid grid sizes: m3, m4, m5, 1, 2, 3, 4, 5. It is highly recommended to use gridsize m4 or m5.
+
+Note that if you are using the m06-2x functional, you cannot use the dispersion correction (dsp below) as it is already included in the functional. You may get an unexpected error in your calculation which aborts for some ambiguous reason if you attempt to use both. 
