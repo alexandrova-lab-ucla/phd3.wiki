@@ -1,3 +1,4 @@
+## Organic Geometry Optimization in Water
 The following is a standard definput.json that can be used with closed systems (no unpaired electrons) and the specifies the calculation to be done in water and perform a geometry optimization. It uses internal redundant coordinates (ired) for a faster calculation. The b3-lyp function is generally good for organic systems, and any functional can be used realistically. Same goes for the basis set.
 ```json
 {
