@@ -75,3 +75,5 @@ The `commands` (dictionary) lets you control which steps to take with DMD. That 
 }
 ```
 This will perform 3 DMD simulations. First, it will change the initial temperature to 0.2 and run it for 1000 DMD time steps. Note these override the values specified elsewhere in the file! Next, it will perform a 100000 timestep DMD simulation. Then, it will start the production runs with a different echo and movie file, all while running for 500000 DMD time steps. 
+
+Do not touch the `Remaining Commands` section as this is used by phd3 to keep track of the remaining commands that you specified. 
