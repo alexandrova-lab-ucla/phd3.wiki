@@ -45,6 +45,7 @@ DEPROTONATED = {
            "ARG": [("NH1", "2HH1"), ("NH1", "1HH1"), ("NH2", "2HH2"), ("NH2","1HH2"), ("NE", "HE")],
            "LYS": [("NZ", "HZ1"), ("NZ", "HZ2"), ("NZ", "HZ3")]
 }
+```
 
 ### Protein Constraints
 - `Freeze Non-Residues` (bool): specifies if any non-canonical amino acid residues (ie substrate and metals) should be frozen during the course of the simulation.
@@ -54,3 +55,23 @@ DEPROTONATED = {
     - `Residues` (list of strings): specifies residues to freeze. All atoms within these residues will be frozen. Residues are specified as `"chainLetter:residueNumber"`.
     - `Atoms` (list of strings): specifies atoms to freeze. Atoms are specified as `"chainLetter:residueNumber:atomID"`.
 - `Restrict Displacement` (list of (string, string, double)): specifies constraints between two atoms in the protein such that DMD does not change the distance between them by the value specified per DMD time step. For example, for 2 cysteine residues, A:45 and B:65, which have a disulfide bridge, it is necessary to specify `"Restrict Displacement": [["A:45:SG", "B:65:SG", 0.02]]` as DMD does not understand disulfide bridges. This will prevent the atoms from moving too far apart during the course of the simulation. 
+
+### Specifying the Commands
+The `commands` (dictionary) lets you control which steps to take with DMD. That is, you can string multiple `pdmd` calls together with slightly different parameters so that you get the simulation that you want. That is, it is often good to perform an annealing step, followed by some equilibration prior to the the final production runs. We can therefore do something like
+```
+"Commands" : {
+    "Anneal": {
+        "Time" : 1000,
+        "Initial Temperature" : 0.2
+    },
+    "Equilibrate" : {
+        "Time" : 100000
+    },
+    "Production" : {
+        "Echo File" : "prod_echo",
+        "Movie File" : "prod_movie",
+        "Time": 500000
+    }
+}
+```
+This will perform 3 DMD simulations. First, it will change the initial temperature to 0.2 and run it for 1000 DMD time steps. Note these override the values specified elsewhere in the file! Next, it will perform a 100000 timestep DMD simulation. Then, it will start the production runs with a different echo and movie file, all while running for 500000 DMD time steps. 
