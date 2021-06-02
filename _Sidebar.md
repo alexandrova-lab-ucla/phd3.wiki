@@ -1,5 +1,5 @@
 * [Home](https://github.com/alexandrova-lab-ucla/phd3/wiki)
-  * [Input Files](https://github.com/alexandrova-lab-ucla/phd3/wiki/Input-Files:-definput.json,-dmdinput.json,-and-phdinput.json)
+  * [Installation]()
   * Usage
     * [Input Files Primer](https://github.com/alexandrova-lab-ucla/phd3/wiki/Input-Files:-definput.json,-dmdinput.json,-and-phdinput.json)
     * DMD Jobs
