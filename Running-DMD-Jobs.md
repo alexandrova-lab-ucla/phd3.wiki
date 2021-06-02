@@ -1,5 +1,5 @@
 ## Setting Up Calculations
-Similar to setting up a [TURBOMOLE job](https://github.com/alexandrova-lab-ucla/phd3/wiki/Running-Turbomole-Jobs), all you need is a .pdb file to setup a πDMD job with phd3. Calling `setupdmd.py` will copy over a default dmdinput.json file which you can then edit. However, if you already have a dmdinput.json file in the directory you are calling it in, it will begin the process of setting up the job. If you see the following:
+Similar to setting up a [TURBOMOLE job](https://github.com/alexandrova-lab-ucla/phd3/wiki/Running-Turbomole-Jobs), all you need is a .pdb file to setup a πDMD job with phd3. Calling `setupdmd.py` will copy over a default dmdinput.json file which you can then edit (see [here](https://github.com/alexandrova-lab-ucla/phd3/wiki/DMD-Options-in-dmdinput.json) for the available options). However, if you already have a dmdinput.json file in the directory you are calling it in, it will begin the process of setting up the job. If you see the following:
 ```
 [setup dmd] ==>> SUCCESS
 ```
