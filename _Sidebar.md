@@ -10,6 +10,8 @@
       * [definput.json](https://github.com/alexandrova-lab-ucla/phd3/wiki/Turbomole-Options-in-definput.json)
       * [Running TURBOMOLE Jobs](https://github.com/alexandrova-lab-ucla/phd3/wiki/Running-Turbomole-Jobs)
       * [Sample definput.json's](https://github.com/alexandrova-lab-ucla/phd3/wiki/Sample-definput.json)
+    * QM/DMD Jobs
+      * [phdinput.json]()
   * [FAQ](https://github.com/alexandrova-lab-ucla/phd3/wiki/FAQ)
       * [Installation]()
       * [TURBOMOLE]()
