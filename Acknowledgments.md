@@ -6,4 +6,4 @@ If you using QM/DMD within your research, please cite the following references (
 
 If you use the titratable DMD in your work, please cite the following in your research as well as propka
 
-- D. R. Reilley, J. Wang, N. Dokholyan, A. N. Alexandrova. "Titr-DMD - A Rapid, Coarse-Grained Quasi-All-Atom Constant pH Molecular Dynamics Framework" (Submitted 2021). 
+- D. J. Reilley, J. Wang, N. Dokholyan, A. N. Alexandrova. "Titr-DMD - A Rapid, Coarse-Grained Quasi-All-Atom Constant pH Molecular Dynamics Framework" (Submitted 2021). 
