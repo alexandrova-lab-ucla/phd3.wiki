@@ -5,6 +5,7 @@
     * DMD Jobs
       * [dmdinput.json](https://github.com/alexandrova-lab-ucla/phd3/wiki/DMD-Options-in-dmdinput.json)
       * [Running DMD Jobs](https://github.com/alexandrova-lab-ucla/phd3/wiki/Running-DMD-Jobs)
+      * [Sample dmdinput.json's](https://github.com/alexandrova-lab-ucla/phd3/wiki/Sample-dmdinput.json's)
     * TURBOMOLE Jobs
       * [definput.json](https://github.com/alexandrova-lab-ucla/phd3/wiki/Turbomole-Options-in-definput.json)
       * [Running TURBOMOLE Jobs](https://github.com/alexandrova-lab-ucla/phd3/wiki/Running-Turbomole-Jobs)
