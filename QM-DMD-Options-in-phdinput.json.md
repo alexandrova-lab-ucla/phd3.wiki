@@ -32,7 +32,9 @@ will include the sidechains of residue A:117 and A:204 in the active site (cut b
 ```
 
 Now we are selecting the residues A:117, A:118, A:119, and A:120 as well as the backbone for those atoms. The `N` and `C` specifiers at the end of the residue identifier determines where on the backbone to cut. See the figure below for where possible cuts are. Note that if no specifier is given, then the cute will occur at both `N` locations. That is, `A:117-A:120` is equivalent to `A:117N-A:120N`.
-
+<p align="center">
+  <img width=100% src="https://github.com/alexandrova-lab-ucla/phd3/blob/master/docs/img/Figure_qmdmd_cut.jpg" alt="QMDMD Cut">
+</p>
 The `Exclude Side Chain` (list of strings) specifies side chain's to omit from the QM active site when using a series of residues. For example:
 
 ```
