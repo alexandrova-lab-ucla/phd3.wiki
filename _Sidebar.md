@@ -12,6 +12,7 @@
       * [Sample definput.json's](https://github.com/alexandrova-lab-ucla/phd3/wiki/Sample-definput.json)
     * QM/DMD Jobs
       * [phdinput.json](https://github.com/alexandrova-lab-ucla/phd3/wiki/QM-DMD-Options-in-phdinput.json)
+      * [Running QM/DMD Jobs](https://github.com/alexandrova-lab-ucla/phd3/wiki/Running-QM-DMD-Jobs)
   * [FAQ](https://github.com/alexandrova-lab-ucla/phd3/wiki/FAQ)
       * [Installation]()
       * [TURBOMOLE]()
