@@ -17,6 +17,6 @@
   * [FAQ](https://github.com/alexandrova-lab-ucla/phd3/wiki/FAQ)
       * [Installation]()
       * [TURBOMOLE](https://github.com/alexandrova-lab-ucla/phd3/wiki/FAQ-TURBOMOLE)
-      * [DMD]()
+      * [DMD](https://github.com/alexandrova-lab-ucla/phd3/wiki/FAQ-DMD)
       * [QM/DMD]()
   * [Acknowledgements](https://github.com/alexandrova-lab-ucla/phd3/wiki/Acknowledgments)
