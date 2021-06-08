@@ -16,7 +16,7 @@
       * [Running QM/DMD Jobs](https://github.com/alexandrova-lab-ucla/phd3/wiki/Running-QM-DMD-Jobs)
   * [FAQ](https://github.com/alexandrova-lab-ucla/phd3/wiki/FAQ)
       * [Installation]()
-      * [TURBOMOLE]()
+      * [TURBOMOLE](https://github.com/alexandrova-lab-ucla/phd3/wiki/FAQ-TURBOMOLE)
       * [DMD]()
       * [QM/DMD]()
   * [Acknowledgements](https://github.com/alexandrova-lab-ucla/phd3/wiki/Acknowledgments)
