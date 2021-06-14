@@ -1,7 +1,7 @@
 ## Issues and Questions for QM/DMD
 
 
-NOTE: Before checking this page for errors with your QM/DMD, check the Turbomole and DMD FAQ pages. As QM/DMD is an amalgam of Turbomole and DMD, it holds many errors in common with these two programs.
+NOTE: Before checking this page for errors with your QM/DMD simulation, check the Turbomole and DMD FAQ pages. As QM/DMD is an amalgam of Turbomole and DMD, it holds many errors in common with these two programs.
 
 
 1. #### My ligand adopts unphysical conformations or stops binding to my protein during my simulation
