@@ -11,5 +11,5 @@ The best fix involves freezing the most problematic regions of your ligand. If y
 
 If your ligand can not be incorporated into your QM region, the solution is less appealing. You can still freeze the problematic groups in DMD, but this will adversely impact your simulation if (a) the ligand is large (such as a peptide of more than a couple residues), (b) the flexibility of the ligand is important for the function of your protein, or (c) the ligand is particularly far from your QM region (this severely reduces the conformational flexibility of the protein as at least part of your QM region is also frozen - two frozen regions far from each other means that the protein can not effectively move around them). In any of these cases, it may be better to run simulations that exclude the ligand.
 
-2. #### I got a 'SCF failed to converge' error
+2. #### I got a `SCF failed to converge error`
 
