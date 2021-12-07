@@ -1,7 +1,7 @@
 ## System Requirements
 - [TURBOMOLE](https://www.turbomole.org/) Version 6.6
 - [piDMD](http://www.moleculesinaction.com/pdmd.html)
-- [Openbabel](http://openbabel.org/wiki/Main_Page) Version 2.4.0
+- [Openbabel](https://github.com/openbabel/openbabel) Version 3.1.1
 - [Chimera](https://www.cgl.ucsf.edu/chimera/) Version 1.6.0 or greater (1.15.0 or greater recommended)
 - Python Version 3.6 or greater (3.8 or greater recommended)
 
