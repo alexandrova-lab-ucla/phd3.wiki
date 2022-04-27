@@ -21,9 +21,9 @@ The `titr` (dictionary) section specifies parameters for titratable-DMD. Note th
 Furthermore, we can specify the starting protonation states for the simulation using the `Custom protonation states` (list of [string, string, \<int = 1 \>], the last int is optional and is defaulted to 0) key. The following gives an example:
 ```
     "Custom protonation states": [
-        ["A:117", "deprotonate"],
-        ["A:117", "protonate"],
-        ["A:32", "protonate", 2]
+        ["A", 117, "deprotonate"],
+        ["A", 117, "protonate"],
+        ["A", 32, "protonate", 2]
 }
 ```
 In this case, residue A:117 is a histidine. Since we both deprotonate and protonate it, we are actually changing the protonation state from the delta-nitrogen to the epsilon-nitrogen. The last command is for residue A:32, which is a glutamine. Since we specify the 2 at the end, we are saying to protonate the second atom in the list below (that is atom A:32:OE2). If we had not specified the 2, then it would protonate the first in the list (atom A:32:OE1). The following are all of the atoms/residues with different protonation states.
@@ -54,7 +54,7 @@ DEPROTONATED = {
     - `Chains` (list of strings): specifies chains to freeze. All residues within the chain will be frozen. Chains are specified as `"chainLetter"`.
     - `Residues` (list of strings): specifies residues to freeze. All atoms within these residues will be frozen. Residues are specified as `"chainLetter:residueNumber"`.
     - `Atoms` (list of strings): specifies atoms to freeze. Atoms are specified as `"chainLetter:residueNumber:atomID"`.
-- `Restrict Displacement` (list of (string, string, double)): specifies constraints between two atoms in the protein such that DMD does not change the distance between them by the value specified per DMD time step. For example, for 2 cysteine residues, A:45 and B:65, which have a disulfide bridge, it is necessary to specify `"Restrict Displacement": [["A:45:SG", "B:65:SG", 0.02]]` as DMD does not understand disulfide bridges. This will prevent the atoms from moving too far apart during the course of the simulation. 
+- `Restrict Displacement` (list of (list(string, double, string), list(string, double, string), float)): specifies constraints between two atoms in the protein such that DMD does not change the distance between them by the value specified per DMD time step. For example, for 2 cysteine residues, A:45 and B:65, which have a disulfide bridge, it is necessary to specify `"Restrict Displacement": [[["A", 45, "SG"], ["B", 65, "SG"], 0.02]]` as DMD does not understand disulfide bridges. This will prevent the atoms from moving too far apart during the course of the simulation.
 
 ### Specifying the Commands
 The `commands` (dictionary) lets you control which steps to take with DMD. That is, you can string multiple `pdmd` calls together with slightly different parameters so that you get the simulation that you want. That is, it is often good to perform an annealing step, followed by some equilibration prior to the the final production runs. We can therefore do something like
